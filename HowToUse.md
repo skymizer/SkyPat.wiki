@@ -43,7 +43,7 @@ For example, in `assertion/main.cpp`, it includes:
     #include "pat/pat.h"
 
 #### Declare A Test Function via _PAT_F_
-_PAT`_`F_ macro declare a test.
+_PAT_F_ macro declare a test.
 It has two parameters: test case's name and test function's name.
 In pat, test logic is grouped into `test cases`. Every test case has a bunch of `test functions`. Here is an example to declare a test function.
 
