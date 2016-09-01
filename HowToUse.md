@@ -70,9 +70,9 @@ The following examples explains:
   * Evaluate performance
 
 ##### Assert one fatal condition
-This example shows you how to use _ASSERT__TRUE_ and _ASSERT__FALSE_ to write a test function.
+This example shows you how to use _ASSERT\_TRUE_ and _ASSERT\_FALSE_ to write a test function.
 
-Here is an example of _ASSERT__TRUE_:
+Here is an example of _ASSERT\_TRUE_:
 
     PAT_F(SeriesCase, fibonacci_test)
     {
@@ -82,11 +82,11 @@ Here is an example of _ASSERT__TRUE_:
     }
 
 
-_ASSERT_ is a macro resembling function calls. You test a class or a function by making assertions about its behavior. There are two kinds of _ASSERT_ macros, _ASSERT__TRUE_ and _ASSERT__FALSE_.
+_ASSERT_ is a macro resembling function calls. You test a class or a function by making assertions about its behavior. There are two kinds of _ASSERT_ macros, _ASSERT\_TRUE_ and _ASSERT\_FALSE_.
 
-First of all, _ASSERT__TRUE_ means that it will PASS only if the condition is TRUE. In this case, our condition is `0 != fibonacci(10)` that is obviously TRUE. So this test is executed successfully.
+First of all, _ASSERT\_TRUE_ means that it will PASS only if the condition is TRUE. In this case, our condition is `0 != fibonacci(10)` that is obviously TRUE. So this test is executed successfully.
 
-If the condition of _ASSERT__TRUE_ fails, the test will stop and exit the test immediately.
+If the condition of _ASSERT\_TRUE_ fails, the test will stop and exit the test immediately.
 
 Here is an example to show a false condition:
 
@@ -106,9 +106,9 @@ Since the condition, `360 == factorial(5)`, obviously fails, `ASSERT_TRUE(360 ==
       Actual:   false
       Expected: true
 
-Because _ASSERT__TRUE_ is considered as a failure, the test stops and exits the test immediately without executing `cout<<"end of the test"<<endl`.
+Because _ASSERT\_TRUE_ is considered as a failure, the test stops and exits the test immediately without executing `cout<<"end of the test"<<endl`.
 
-Second, _ASSERT__FALSE_ means that it will PASS only if the condition is FALSE and vice versa. 
+Second, _ASSERT\_FALSE_ means that it will PASS only if the condition is FALSE and vice versa. 
 
     PAT_F(SeriesCase, factorial_test)
     {
@@ -148,7 +148,7 @@ Because `ASSERT_TRUE(2 == fibonacci(10))` is considered as a failure, the test s
 
 _EXPECT_ is non-fatal assertion. When the condition of _EXPECT__* fails, it displays the result on screen and keeps running. 
 
-There are two kinds of _EXPECT_ macros, _EXPECT__TRUE_ and _EXPECT__FALSE_. _EXPECT__TRUE_ means that it will PASS only if the condition is TRUE. _EXPECT__FALSE_ means that it will PASS only if the condition is FALSE and vice versa. Like fatal conditions, you can insert multiple _EXPECT__* macros in a test, too.
+There are two kinds of _EXPECT_ macros, _EXPECT\_TRUE_ and _EXPECT\_FALSE_. _EXPECT\_TRUE_ means that it will PASS only if the condition is TRUE. _EXPECT\_FALSE_ means that it will PASS only if the condition is FALSE and vice versa. Like fatal conditions, you can insert multiple _EXPECT__* macros in a test, too.
 
 Here is an example for _EXPECT__*:
 
