@@ -12,7 +12,7 @@ If there are no `configure` shell script in the directory, use `./autogen.sh` to
 
     $ ./autogen.sh
 
-Use `./configure` to configure the package for your system. See [https://github.com/skymizer/pat/blob/master/INSTALL INSTALL] for more details.
+Use `./configure` to configure the package for your system. See [INSTALL](https://github.com/skymizer/pat/blob/master/INSTALL)  for more details.
 
     $ ./configure --prefix=${PAT_INSTALL}
 
