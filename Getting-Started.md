@@ -1,12 +1,21 @@
-# Developers Getting Started
+# Getting Started
 
-## Build pat From GIT Repository
+## Download and build SkyPat
 
+You could download **SkyPat** either from the latest release tar-ball or our `git` repository.
+
+### Method 1: Download **SkyPat** from the latest release tar-ball
+Download the source code from the latest release tar-ball.
+
+   $ wget  http://file.skymizer.com/pat/pat-2.8.0.tar.gz
+   $ tar zxvf pat-2.8.0.tar.gz ${PAT_SRC}
+
+### Method : Download **SkyPat** from `git` repository
 Download the source code into ${PAT_SRC} directory.
  
-    $ git clone https://github.com/skymizer/pat.git
+    $ git clone https://github.com/skymizer/pat.git ${PAT_SRC}
 
-### Build by Dancing with Auto-tools
+### Build by dancing with Auto-tools
 
 If there are no `configure` shell script in the directory, use `./autogen.sh` to generate `configure` script.
 
@@ -26,12 +35,12 @@ Type `make install` to install the package into your system.
 
 ## Run Examples
 
-Examples of **pat** are installed at ${PAT_INSTALL}/share/pat/examples. You can go to any sub-directory and build it. For example:
+Examples of **SkyPat** are installed at ${PAT_INSTALL}/share/pat/examples. You can go to any sub-directory and build it. For example:
 
     cd ${PAT_INSTALL}/share/pat/examples/assertion
     make
 
-Then, if **pat** is successfully installed, you should see:
+Then, if **SkyPat** is successfully installed, you should see:
 
     c++ -I../../../../include -L../../../../lib main.cpp my_case.cpp -lpat -o assertion
       LD_LIBRARY_PATH=../../../../lib ./assertion
