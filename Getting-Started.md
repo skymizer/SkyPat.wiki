@@ -7,10 +7,10 @@ You could download **SkyPat** either from the latest release tar-ball or our `gi
 ### Method 1: Download **SkyPat** from the latest release tar-ball
 Download the source code from the latest release tar-ball.
 
-   $ wget  http://file.skymizer.com/pat/pat-2.8.0.tar.gz
+    $ wget  http://file.skymizer.com/pat/pat-2.8.0.tar.gz
 
 
-   $ tar zxvf pat-2.8.0.tar.gz ${PAT_SRC}
+    $ tar zxvf pat-2.8.0.tar.gz ${PAT_SRC}
 
 ### Method : Download **SkyPat** from `git` repository
 Download the source code into ${PAT_SRC} directory.
