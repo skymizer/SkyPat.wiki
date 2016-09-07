@@ -2,7 +2,7 @@
 
 ## Download and build SkyPat
 
-You could download **SkyPat** either from the latest release tar-ball or our `git` repository.
+You could download **SkyPat** either from the latest release tar-ball or from our `git` repository.
 
 ### Method 1: Download **SkyPat** from the latest release tar-ball
 Download the source code from the latest release tar-ball.
