@@ -225,6 +225,7 @@ Here is what shows the information respectively on screen:
     [RESULT NUM]            0         1718         1505         3269         4338
 
 You can also replace the parameter of _PERFORM_ macros to monitor perf_events which you prefer to monitor by SkyPat _PERFORM_ keywords. Here are all SkyPat _PERFORM_ keywords:
+
 |  SkyPat PERFORM keywords | 
 |:-------------------------------------:|
 |  CPU_CYCLES  |
