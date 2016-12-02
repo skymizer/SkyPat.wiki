@@ -2,11 +2,11 @@ This document explains how to use *pat* to test your program and evaluate its pe
 
 ### Introduction 
 
-**pat** is a C++ performance analyzing and testing framework on Android and Linux platforms. We refer the concept of Google Test and extend its scope from testing framework into **Performance Analysis Framework**.
+**SkyPat** is a C++ performance analyzing and testing framework on Android and Linux platforms. We refer the concept of Google Test and extend its scope from testing framework into **Performance Analysis Framework**.
 
-With the help of **pat**, programmers who wants to analyze their program, only need to write test cases via **pat**, and **pat** can analyze programs' correctness and performance.
+With the help of **SkyPat**, programmers who wants to analyze their program, only need to write test cases via **SkyPat**, and **SkyPat** can analyze programs' correctness and performance.
 
-The following section provides examples to show how to use **pat**.
+The following section provides examples to show how to use **SkyPat**.
 
 ### Basic concept
 
@@ -16,11 +16,11 @@ The easiest steps to use pat are:
 1. Compiling these cases with your main program and the shared library of pat.
 1. Finally, to execute the binary file and you can get its correctness and performance. 
 
-Like Google Test, pat provides several macro to integrate your test cases and your main program. The next section introduces to each macro and explains how to use these macros to write your test-cases. 
+Like Google Test, **SkyPat** provides several macro to integrate your test cases and your main program. The next section introduces to each macro and explains how to use these macros to write your test-cases. 
 
 ### Macros
 
-There are three kinds of macros in **pat**, _ASSERT_, _EXPECT_, and _PERFORM_. _ASSERT_ and _EXPECT_ are assertions for condition testing and _PERFORM_ wraps a block of code for performance testing. The difference between _ASSERT_ and _EXPECT_ is whether it is fatal or not. 
+There are three kinds of macros in **SkyPat**, _ASSERT_, _EXPECT_, and _PERFORM_. _ASSERT_ and _EXPECT_ are assertions for condition testing and _PERFORM_ wraps a block of code for performance testing. The difference between _ASSERT_ and _EXPECT_ is whether it is fatal or not. 
 
 _ASSERT_ is assertion for fatal condition testing. That is to say, if the condition of  _ASSERT__* fails, the test fails and stops immediately.
 
@@ -40,20 +40,20 @@ Let's start from the most useful macro: _ASSERT_. All macros and definitions use
 
 For example, in `assertion/main.cpp`, it includes:
 
-    #include "pat/pat.h"
+      #include "pat/pat.h"
 
 #### Declare A Test Function via _PAT_F_
 _PAT_F_ macro declare a test.
 It has two parameters: test case's name and test function's name.
-In pat, test logic is grouped into `test cases`. Every test case has a bunch of `test functions`. Here is an example to declare a test function.
+In **SkyPat**, test logic is grouped into `test cases`. Every test case has a bunch of `test functions`. Here is an example to declare a test function.
 
     PAT_F(AircraftCase, take_off_test)
     {
-       // My Wonderful Test Code
+       // Your Test Code
     }
     PAT_F(AircraftCase, landing_test)
     {
-       // My Wonderful Test Code
+       // Your Test Code
     }
 
 This example defines a test case _AircraftCase_ who has two test functions _take_off_test_ and _landing_test_.
@@ -179,26 +179,75 @@ In this example, there are three non-fatal assertions, `EXPECT_TRUE(2 == fibonac
 
 ##### Evaluate performance
 
-_PERFORM_ macro measure the performance of a block of code wrapped by it. Here is an example of _PERFROM_:
+_PERFORM_ macro measures the performance of a block of code wrapped by it. Here is an example of _PERFROM_:
 
-    PERFORM {
+    PERFORM(pat::CPU_CLOCK) {
       fibonacci(10);
     }
 
+In this example, _PERFORM_ macro measures the execution time and the times of context switching when executing `fibonacci(100)` .
 
-In this example, _PERFORM_ macro measures the time of executing `fibonacci(10)`.
-
-It shows the time information as:
+_SkyPat_ shows the time information as:
 
     [ RUN      ] MyCase.fibonacci_test
-    [ TIME (ns)]    1000
+    [ TIME (ns)]         1063
+    [EVENT TYPE] [CPU  CLOCK]
+    [RESULT NUM]         1086
 
-In this test, it measures the time of executing `factorial(5)` and `factorial(100)` independently.
+Here is another example of _PERFORM_:
 
-When executing, it shows the time information respectively on screen:
+    PAT_F(MyCase, fibonacci_test)
+    {
+      PERFORM(pat::CONTEXT_SWITCHES) {
+        fibonacci(10);
+      } 
+      PERFORM(pat::CPU_CLOCK) {
+        fibonacci(10);
+      } 
+      PERFORM(pat::TASK_CLOCK) {
+        fibonacci(10);
+      } 
+      PERFORM(pat::CPU_CYCLES) {
+        fibonacci(10);
+      } 
+      PERFORM(pat::INSTRUCTIONS) {
+        fibonacci(10);
+      } 
+    }
 
-    [ RUN      ] MyCase.factorial_test
-    [ TIME (ns)]       0    1000
+This example shows how you can put five _PERFORM_ macros, which monitors different perf_events, in one test. By doing so, you can observe execution time and the value of pointed perf_events of the five regions of code in one test.
+
+Here is what shows the information respectively on screen:
+
+    [ RUN      ] MyCase.fibonacci_test
+    [ TIME (ns)]         4380         1950         1577         3279         2548
+    [EVENT TYPE] [CTX SWITCH] [CPU  CLOCK] [TASK CLOCK] [CPU CYCLES] [INST   NUM]
+    [RESULT NUM]            0         1718         1505         3269         4338
+
+You can also replace the parameter of _PERFORM_ macros to monitor perf_events which you prefer to monitor by SkyPat _PERFORM_ keywords. Here are all SkyPat _PERFORM_ keywords:
+|  SkyPat PERFORM keywords | 
+|:-------------------------------------:|
+|  CPU_CYCLES  |
+|  INSTRUCTIONS |
+|  CACHE_REFERENCES |
+|  CACHE_MISSES |
+|  BRANCH_INSTRUCTIONS | 
+|  BRANCH_MISSES |
+|  BUS_CYCLES |
+|  STALLED_CYCLES_FRONTEND |
+|  STALLED_CYCLES_BACKEND |
+|  REF_CPU_CYCLES |
+|  CPU_CLOCK |
+|  TASK_CLOCK |
+|  PAGE_FAULTS |
+|  CONTEXT_SWITCHES |
+|  CPU_MIGRATIONS |
+|  PAGE_FAULTS_MIN |
+|  PAGE_FAULTS_MAJ |
+|  ALIGNMENT_FAULTS |
+|  EMULATION_FAULTS |
+
+
 
 #### Run All Test Functions via `RunAll()`
 
@@ -210,12 +259,7 @@ Call `Initialize(&argc, argv)` and `RunAll()`.
       pat::Test::RunAll();
     }
 
-`Initialize(&argc, argv)` helps **pat** to initial the output interface of **pat**. If you do not call `Initialize`, you can not see the output of **pat**.
+`Initialize(&argc, argv)` helps **SkyPat** to initial the output interface of **SkyPat**. If you do not call `Initialize`, you can not see the output of **SkyPat**.
 
 The `RunAll()` function magically knows about all the tests you defined.
 `RunAll()` runs all the tests you've declared, prints the results and returns zero only if all tests are succeed. Otherwise, it returns one.
-
-
-
-
-
