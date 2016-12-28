@@ -57,7 +57,7 @@ In **SkyPat**, test logic is grouped into `test cases`. Every test case has a bu
     }
 
 This example defines a test case _AircraftCase_ who has two test functions _take_off_test_ and _landing_test_.
-This is how does the "pat" organize the test codes.
+This is how does the **SkyPat** organize the test codes.
 You should put logically related tests into the same test case.
 
 #### Write A Test Function
