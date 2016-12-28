@@ -1,4 +1,4 @@
-This document explains how to use *pat* to test your program and evaluate its performance. 
+This document explains how to use *SkyPat* to test your program and evaluate its performance. 
 
 ### Introduction 
 
@@ -182,7 +182,7 @@ In this example, there are three non-fatal assertions, `EXPECT_TRUE(2 == fibonac
 _PERFORM_ macro measures the performance of a block of code wrapped by it. Here is an example of _PERFROM_:
 
     PERFORM(pat::CPU_CLOCK) {
-      fibonacci(10);
+      fibonacci(100);
     }
 
 In this example, _PERFORM_ macro measures the execution time and the times of context switching when executing `fibonacci(100)` .
