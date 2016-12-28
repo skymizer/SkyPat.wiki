@@ -182,10 +182,10 @@ In this example, there are three non-fatal assertions, `EXPECT_TRUE(2 == fibonac
 _PERFORM_ macro measures the performance of a block of code wrapped by it. Here is an example of _PERFROM_:
 
     PERFORM(pat::CPU_CLOCK) {
-      fibonacci(100);
+      fibonacci(10);
     }
 
-In this example, _PERFORM_ macro measures the execution time and the times of context switching when executing `fibonacci(100)` .
+In this example, _PERFORM_ macro measures the execution time and the times of context switching when executing `fibonacci(10)` .
 
 _SkyPat_ shows the time information as:
 
