@@ -1,4 +1,4 @@
-This document explains how to use *SkyPat* to test your program and evaluate its performance. 
+This document explains how to use **SkyPat** to test your program and evaluate its performance. 
 
 ### Introduction 
 
