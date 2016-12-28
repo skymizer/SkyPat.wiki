@@ -10,13 +10,13 @@ The following section provides examples to show how to use **SkyPat**.
 
 ### Basic concept
 
-The easiest steps to use pat are:
+The easiest steps to use SkyPat are:
 
 1. Writing test cases including _ASSERT_, _EXPECT_, and _PERFORM_ macros.
 1. Compiling these cases with your main program and the shared library of pat.
 1. Finally, to execute the binary file and you can get its correctness and performance. 
 
-Like Google Test, **SkyPat** provides several macro to integrate your test cases and your main program. The next section introduces to each macro and explains how to use these macros to write your test-cases. 
+Like other unit test libraries, such as Google Test, **SkyPat** provides several macro to integrate your test cases and your main program. The next section introduces to each macro and explains how to use these macros to write your test-cases. 
 
 ### Macros
 
